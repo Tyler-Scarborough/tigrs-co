@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tigrs.co</title>
+    <style>
+        /* Import font alternative, fallback to elegant serif */
+        @import url('https://googleapis.com');
+
+        :root {
+            --primary-font: 'The Seasons', 'Playfair Display', serif;
+            --sans-font: 'Montserrat', sans-serif;
+            --bg-color: #fdfdfd;
+            --text-color: #111111;
+            --accent-color: #767676;
+            --line-color: #e5e5e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+        scroll-behavior: smooth;
+        }
+
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--sans-font);
+            font-size: 14px;
+            line-height: 1.6;
+            letter-spacing: 0.05em;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .brand-logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        /* Circular Logo from image_e-Q2B-.png */
+        .logo-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-family: var(--primary-font);
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin-left: 30px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+
+        /* 1. Locks the container aspect ratio so text can NEVER drift away from the image area */
+.hero-banner-container {
+    position: relative;
+    width: 100%;
+    height: 70vh; /* Takes exactly 70% of the screen height on any display */
+    min-height: 450px;
+    max-height: 700px; /* Prevents runaway vertical scaling on ultrawides */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-color);
+}
+
+/* 2. Pin the image completely to the grid boundaries */
+.hero-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%); /* Keeps image completely centered */
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.05);
+    z-index: 1;
+}
+
+/* 3. Dark backdrop tint mask to isolate text on widescreen whitepoint shifts */
+.hero-banner-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2); /* Soft dark overlay allows drop shadows to anchor */
+    z-index: 2;
+}
+
+/* 4. Keeps the text block perfectly grouped inside the image mask stack */
+.hero-text-block {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 20px 5%;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+}
+
+.hero-text-block h1 {
+    font-family: var(--primary-font);
+    font-size: clamp(38px, 5vw, 76px);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    color: #ffffff; /* Switched text color to white over the dark overlay tint */
+    
+    /* Strong, hard-edged black/charcoal block shadow to contrast with the white text */
+    text-shadow: 1px 1px 0px #111111,
+                 2px 2px 0px #111111,
+                 3px 3px 0px #111111,
+                 4px 4px 0px #111111,
+                 5px 5px 0px #111111,
+                 6px 6px 0px #111111,
+                 7px 7px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero-text-block p {
+    font-size: 12px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-weight: 400;
+    text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+        /* General Section Layout */
+        section {
+            padding: 80px 10%;
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .section-title {
+            font-family: var(--primary-font);
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+
+        /* Recent Publications Grid */
+        .publications-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .pub-card {
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .pub-img {
+            width: 100%;
+            height: 450px;
+            background-color: #f0f0f0;
+            margin-bottom: 15px;
+            transition: opacity 0.3s ease;
+            object-fit: cover;
+        }
+
+        .pub-card:hover .pub-img {
+            opacity: 0.8;
+        }
+
+        .pub-meta {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            letter-spacing: 0.15em;
+            margin-bottom: 5px;
+        }
+
+        .pub-title {
+            font-family: var(--primary-font);
+            font-size: 20px;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        /* Instagram Section */
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .insta-card {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background-color: #f5f5f5;
+            overflow: hidden;
+        }
+
+        .insta-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .insta-card:hover .insta-img {
+            transform: scale(1.03);
+        }
+
+        .insta-handle {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .insta-handle a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid var(--text-color);
+            padding-bottom: 2px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 10%;
+            text-align: center;
+            font-size: 11px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .publications-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .instagram-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .publications-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand-logo-container">
+            <!-- Logo Icon Asset (Replace with your actual hosted image path) -->
+            <img src="LOGO.png" alt="The Tigrs. Co Logo" class="logo-img">
+            <span class="logo-text">tigrs.co</span>
+        </a>
+        <nav>
+            <a href="#publications">publications</a>
+            <a href="#instagram">editorial</a>
+            <a href="#contact-anchor">contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section with Layered Typography Text Over Image Banner -->
+        <div class="hero-banner-container">
+    <!-- Background Campaign Image Asset -->
+        <img src="tigrsbanner.JPG" alt="The Tigrs. Co Banner" class="hero-banner">
+    
+    <!-- Floating Typography Header -->
+    <div class="hero-text-block">
+        <h1>princeton's only fashion magazine</h1>
+        <p>est. 2025</p>
+    </div>
+</div>
+
+
+                <!-- Recent Publications (Automated) -->
+        <section id="publications">
+            <h2 class="section-title">recent publications</h2>
+
+                <!-- New Top Archive Navigation Button Block -->
+    <div class="center-btn-wrapper" style="margin-top: 0; margin-bottom: 50px;">
+        <a href="archive.html" class="editorial-btn">view all publications</a>
+    </div>
+
+    <!-- Automated Grid Display -->
+    <div class="publications-grid" id="home-publications-grid">
+        <!-- Injected via JavaScript -->
+    </div>
+    
+</section>
+        <!-- Removed duplicate grid and button block -->
+          
+
+        <!-- Instagram Gallery Section -->
+        <section id="instagram">
+            <h2 class="section-title">editorial</h2>
+            
+                <!-- Your Official Behold Embed Code -->
+    <behold-widget feed-id="dmCeuDKLuk9IKVJgvEd6"></behold-widget>
+    <script>
+      (() => {
+        if(window.__bhldScript)return;window.__bhldScript=true;
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);
+      })();
+    </script>
+            
+    <div class="insta-handle" id="contact-anchor">
+                <a href="https://instagram.com/thetigrs.co" target="_blank" rel="noopener">contact us @thetigrs.co</a>
+            </div>
+        </section>
+
+  
+    </main>
+
+    <footer>
+        <p>&copy; 2026 The Tigrs. Co. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Load Data Layer first, then mount the homepage interface parser -->
+    <script src="articles-data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("home-publications-grid");
+            // Pull only the 3 most recent articles for the home page layout grid
+            const recentArticles = ARTICLES_DATABASE.slice(0, 3);
+            
+            grid.innerHTML = recentArticles.map(article => `
+                <a href="article.html?id=${article.id}" class="pub-card">
+                    <img src="${article.coverImage}" alt="${article.title}" class="pub-img">
+                    <div class="pub-meta">${article.date} — ${article.issue}</div>
+                    <div class="pub-title">${article.title}</div>
+                </a>
+            `).join('');
+        });
+    </script>
+
+    <script>
+    window.addEventListener("load", () => {
+        // 1. Read session storage to see if the user was directed from another page
+        const pendingSectionId = sessionStorage.getItem("scrollToSection");
+        
+        if (pendingSectionId) {
+            const targetElement = document.querySelector(pendingSectionId);
+            
+            if (targetElement) {
+                // 2. Clear memory instantly so standard manual page refreshes don't auto-scroll
+                sessionStorage.removeItem("scrollToSection");
+                
+                // 3. Force scroll window safely back to top header line before sweeping down
+                window.scrollTo({ top: 0, behavior: "instant" });
+                
+                // 4. Clean calculated scroll layout execution
+                setTimeout(() => {
+                    const topOffset = targetElement.getBoundingClientRect().top + window.scrollY - 30;
+                    window.scrollTo({
+                        top: topOffset,
+                        behavior: "smooth"
+                    });
+                }, 100);
+            }
+        }
+    });
+    </script>
+<script>
+    async function loadInstagramFeed() {
+        const gridContainer = document.getElementById('insta-feed-target');
+        if (!gridContainer) return;
+
+        // 1. MUST BE HTTPS. Replace 'YOUR_FEED_ID' with your exact string code from Behold.
+        const beholdUrl = 'https://feeds.behold.so/w7dccPTG33CW3ynXDeWW';
+
+        try {
+            // 2. We add a timestamp parameter (?_cb=) to bypass Neocities' heavy server caching
+            const cleanUrl = `${beholdUrl}?_cb=${new Date().getTime()}`;
+            
+            const response = await fetch(cleanUrl, {
+                method: 'GET',
+                mode: 'cors', // Explicitly requests cross-origin clearance from Behold
+                headers: {
+                    'Accept': 'application/json'
+                }
+            });
+
+            if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+            
+            const data = await response.json();
+            const posts = data.posts || data; // Safeguard for Behold V1/V2 variations
+
+            if (!posts || posts.length === 0) return;
+
+            // Clear the loading indicator
+            gridContainer.innerHTML = '';
+
+            // 3. Render the 4 newest journal entries
+            posts.slice(0, 4).forEach(post => {
+                const card = document.createElement('div');
+                card.className = 'insta-card';
+
+                const anchor = document.createElement('a');
+                anchor.href = post.permalink || post.link;
+                anchor.target = '_blank';
+                anchor.rel = 'noopener noreferrer';
+
+                const imgUrl = post.mediaUrl || post.media_url || post.thumbnail_url;
+
+                anchor.innerHTML = `<img src="${imgUrl}" alt="The Tigrs. Co Live Grid" class="insta-img">`;
+                card.appendChild(anchor);
+                gridContainer.appendChild(card);
+            });
+
+        } catch (error) {
+            console.error('Behold Fetch Blocked:', error);
+            gridContainer.innerHTML = `<p class="insta-placeholder-loading">Journal temporarily offline.</p>`;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadInstagramFeed);
+</script>
+
+</script>
+
+    </script>
+    <script>
+    // 3. This function automatically runs once Behold returns the data through the firewall
+    window.handleBeholdResponse = function(data) {
+        const gridContainer = document.getElementById('insta-feed-target');
+        if (!gridContainer) return;
+
+        // Extract posts array (Handles Behold V1 and V2 structures safely)
+        const posts = data.posts || data; 
+        if (!posts || posts.length === 0) {
+            gridContainer.innerHTML = `<p class="insta-placeholder-loading">No posts found.</p>`;
+            return;
+        }
+
+        // Clear out the loading text placeholder
+        gridContainer.innerHTML = '';
+
+        // Pull exactly the 4 most recent media items
+        posts.slice(0, 4).forEach(post => {
+            const card = document.createElement('div');
+            card.className = 'insta-card';
+
+            const anchor = document.createElement('a');
+            // Safely check for permalink variations in API returns
+            anchor.href = post.permalink || post.link;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+
+            // Extract the correct photo source key
+            const imgUrl = post.mediaUrl || post.media_url || post.thumbnail_url;
+
+            anchor.innerHTML = `<img src="${imgUrl}" alt="The Tigrs. Co Feed" class="insta-img">`;
+            card.appendChild(anchor);
+            gridContainer.appendChild(card);
+        });
+
+        // Clean up the temporary script element from memory allocation
+        const oldScript = document.getElementById('behold-jsonp-loader');
+        if (oldScript) oldScript.remove();
+    };
+
+    // Initialize the loader process
+    document.addEventListener('DOMContentLoaded', loadInstagramFeed);
+    
+    try {
+        // Added explicit headers to clear Neocities security handoffs
+        const INSTAGRAM_API_URL = 'https://feeds.behold.so/w7dccPTG33CW3ynXDeWW';
+        const response = await fetch(INSTAGRAM_API_URL, {
+            method: 'GET',
+            mode: 'cors', // Forces Cross-Origin verification
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (!response.ok) throw new Error(`HTTP network error: ${response.status}`);
+        
+        const posts = await response.json();
+        gridContainer.innerHTML = '';
+        
+        posts.slice(0, 4).forEach(post => {
+            const card = document.createElement('div');
+            card.className = 'insta-card';
+            
+            const anchor = document.createElement('a');
+            anchor.href = post.permalink;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer'; // Added security parameters for live servers
+            
+            const imgUrl = post.media_url || post.thumbnail_url;
+            
+            anchor.innerHTML = `<img src="${imgUrl}" alt="The Tigrs. Co Feed" class="insta-img">`;
+            card.appendChild(anchor);
+            gridContainer.appendChild(card);
+        });
+    } catch (error) {
+        console.error('Error loading live Instagram grid:', error);
+        gridContainer.innerHTML = `<p class="insta-placeholder-loading">Journal temporarily offline.</p>`;
+    }
+
+</script>
+
+
+
+
+</body>
+</html>
